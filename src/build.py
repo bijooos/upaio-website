@@ -73,7 +73,7 @@ def jsonld(body_html):
                             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n}}
                                                 for n in SERVICES]},
         # Add profile links here as they go live (Google Business Profile, LinkedIn, Instagram):
-        "sameAs": [],
+        "sameAs": ["https://www.linkedin.com/company/upaio"],
     }
     if not biz["sameAs"]:
         del biz["sameAs"]
@@ -191,6 +191,7 @@ Free 30-minute discovery call, then a fixed-price diagnostic (about 2 weeks), th
 ## Contact
 - Website: {DOMAIN}/
 - WhatsApp: +91 70191 37388 (https://wa.me/917019137388)
+- LinkedIn: https://www.linkedin.com/company/upaio
 - Founder: Biju M K
 """)
 
