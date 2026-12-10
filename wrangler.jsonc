@@ -1,7 +1,7 @@
 // Cloudflare Worker that serves the static site in ./site (upaio.in).
 // "name" must match the Worker name in the Cloudflare dashboard.
 {
-  "name": "upaio",
+  "name": "throbbing-bush-fdc0",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site",
