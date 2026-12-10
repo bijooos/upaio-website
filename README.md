@@ -6,4 +6,4 @@ Static site for Upaio, served by a Cloudflare Worker (static assets) with auto-d
 - Run `python3 src/build.py` to regenerate `site/`, then commit both.
 - Cloudflare Workers Builds runs `npx wrangler deploy` on every push to `main`.
 
-Auto-deploy connected 2026-12-10 (Workers Builds: no build command, deploy `npx wrangler deploy`, branch `main`).
+Auto-deploy: Cloudflare Workers Builds (no build command, deploy `npx wrangler deploy`, branch `main`), connected 2026-12-10.
