@@ -24,7 +24,7 @@ DESC = ("AI consultancy in Bengaluru (Bangalore). Upaio finds where your busines
 OG_TITLE = "Upaio | AI that multiplies people"
 OG_DESC = ("The world says AI is taking jobs. We say AI multiplies people. An AI consultancy in Bengaluru that "
            "diagnoses your business first, then sets up AI workflows your team actually uses.")
-LASTMOD = "2026-12-10"
+LASTMOD = "2026-12-14"
 
 SERVICES = ["Sales automation and CRM", "AI voice calls", "WhatsApp Business automation",
             "Instagram reels and carousels", "Ads and digital marketing", "SEO and Google visibility",
@@ -167,12 +167,43 @@ notfound = """<main class="page"><div class="wrap prose">
     .replace('content="index, follow, max-image-preview:large"', 'content="noindex"')
     + simple_header + notfound + simple_footer + "\n</body>\n</html>\n")
 
+
+# ---- Service and content pages: src/pages/<slug>.html, served at /<slug> ----
+def page_jsonld(slug, m, html):
+    import json
+    url = f"{DOMAIN}/{slug}"
+    graph = [
+        {"@type": "Service", "@id": url + "#service", "name": m["service"], "url": url,
+         "description": m["desc"], "provider": {"@id": DOMAIN + "/#business"},
+         "areaServed": {"@type": "City", "name": "Bengaluru"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": m["h1"], "item": url}]},
+    ]
+    faqs = faq_items(html)
+    if faqs:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": faqs})
+    return ('<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+            + '</script>')
+
+PAGES = []
+for p in sorted((SRC / "pages").glob("*.html")):
+    import json
+    raw = p.read_text()
+    meta = json.loads(re.match(r"<!--meta\s*(.*?)-->", raw, re.S).group(1))
+    content = raw.split("-->", 1)[1]
+    PAGES.append((p.stem, meta))
+    (SITE / p.name).write_text(
+        head(meta["title"], meta["desc"], "/" + p.stem, page_jsonld(p.stem, meta, content))
+        + simple_header + content + simple_footer + "\n</body>\n</html>\n")
+
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 (SITE / "sitemap.xml").write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{DOMAIN}/</loc><lastmod>{LASTMOD}</lastmod></url>
   <url><loc>{DOMAIN}/privacy</loc><lastmod>{LASTMOD}</lastmod></url>
-</urlset>
+""" + "".join(f"  <url><loc>{DOMAIN}/{slug}</loc><lastmod>{m['lastmod']}</lastmod></url>\n" for slug, m in PAGES) + """</urlset>
 """)
 
 (SITE / "_headers").write_text("/assets/*\n  Cache-Control: public, max-age=86400, stale-while-revalidate=604800\n")
@@ -188,6 +219,8 @@ Small and mid-size businesses, family businesses and startups in Bengaluru and a
 ## How to engage
 Free 30-minute discovery call, then a fixed-price diagnostic (about 2 weeks), then 4 to 8 week build sprints, then ongoing support.
 
+## Service pages
+""" + "".join(f"- {m['h1']}: {DOMAIN}/{slug}\n" for slug, m in PAGES) + f"""
 ## Contact
 - Website: {DOMAIN}/
 - WhatsApp: +91 70191 37388 (https://wa.me/917019137388)
