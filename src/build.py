@@ -24,7 +24,7 @@ DESC = ("AI consultancy in Bengaluru (Bangalore). Upaio finds where your busines
 OG_TITLE = "Upaio | AI that multiplies people"
 OG_DESC = ("The world says AI is taking jobs. We say AI multiplies people. An AI consultancy in Bengaluru that "
            "diagnoses your business first, then sets up AI workflows your team actually uses.")
-LASTMOD = "2026-12-14"
+LASTMOD = "2026-12-21"
 
 SERVICES = ["Sales automation and CRM", "AI voice calls", "WhatsApp Business automation",
             "Instagram reels and carousels", "Ads and digital marketing", "SEO and Google visibility",

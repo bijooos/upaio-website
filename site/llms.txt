@@ -25,6 +25,7 @@ Small and mid-size businesses, family businesses and startups in Bengaluru and a
 Free 30-minute discovery call, then a fixed-price diagnostic (about 2 weeks), then 4 to 8 week build sprints, then ongoing support.
 
 ## Service pages
+- AI voice calls in Kannada, Hindi and English: https://upaio.in/ai-voice-calls
 - WhatsApp automation for business in Bengaluru: https://upaio.in/whatsapp-automation
 
 ## Contact
